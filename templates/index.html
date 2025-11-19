@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}
+Liste des tâches
+{% endblock %}
+
+{% block content %}
+<h2>Mes tâches</h2>
+
+<!-- Champ de recherche -->
+<div style="margin-bottom: 1rem;">
+  <input id="search-input" type="text" placeholder="Rechercher une tâche..." aria-label="Rechercher des tâches" style="width: 300px;height: 40px;border-radius: 5px;margin-left: 30px;">
+</div>
+
+<!-- Formulaire pour ajouter une tâche -->
+<form action="/add" method="POST" style="margin-bottom: 1rem;">
+  <input type="text" name="title" placeholder="Nouvelle tâche" required style="width: 300px;height: 40px;border-radius: 5px;margin-left: 30px;">
+  
+  <select name="priority" required style="margin-left: 10px;width: 100px;height: 25px;">
+      <option value="basse">🟢 Basse</option>
+      <option value="normale" selected >🟡 Normale</option>
+      <option value="haute">🔴 Haute</option>
+  </select>
+  
+  <button type="submit" style="margin-left: 10px;width: 80px;height: 25px;">Ajouter</button>
+</form>
+
+{% if tasks %}
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Tâche</th>
+        <th>Priorité</th>
+        <th>Statut</th>
+        <th>Terminer</th>
+        <th>Modifier</th>
+        <th>Supprimer</th>
+    </tr>
+
+    {% for task in tasks %}
+    <tr class="task-row">
+        <td>{{ task.id }}</td>
+        <td>{{ task.title }}</td>
+        
+        <!-- Priorité avec badge coloré -->
+        <td>
+            <span class="badge priority-{{ task.priority }}">
+                {{ task.priority|capitalize }}
+            </span>
+        </td>
+        
+        <!-- Statut -->
+        <td>
+            {% if task.done %}
+                <span class="status-done">Terminée ✅</span>
+            {% else %}
+                <span class="status-pending">En cours ⏳</span>
+            {% endif %}
+        </td>
+        
+        <!-- Bouton Terminer -->
+        <td>
+            {% if not task.done %}
+                <a href="{{ url_for('mark_done', task_id=task.id) }}" class="action-btn">Terminer</a>
+            {% else %}
+                <span style="color: #999;">—</span>
+            {% endif %}
+        </td>
+        
+        <!-- Bouton Modifier -->
+        <td>
+            {% if not task.done %}
+                <a href="{{ url_for('edit_task', task_id=task.id) }}" class="edit-btn">Modifier ✏️</a>
+            {% else %}
+                <span style="color: #999;">—</span>
+            {% endif %}
+        </td>
+        
+        <!-- Bouton Supprimer -->
+        <td>
+            <a href="{{ url_for('delete_task', task_id=task.id) }}" class="delete-btn">Supprimer</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% else %}
+<p>Aucune tâche pour le moment.</p>
+{% endif %}
+
+{% endblock %}

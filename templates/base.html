@@ -1,0 +1,39 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Tp site Flask{% endblock %}</title>
+    <link rel="stylesheet" href="static/style.css">>
+
+</head>
+<body>
+
+    <header>
+        <h1>Bienvenue sur mon site</h1>
+        <hr>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+        
+    </main>
+
+    <footer>
+        <hr>
+        <p>© 2025 - Mon site Flask</p>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+
+
+
+
+</body>
+</html>
+
+
+
+
+
